@@ -1,0 +1,1 @@
+Welcome to the HP-ProBook-4x30s-DSDT-Patch wiki!
