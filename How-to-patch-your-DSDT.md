@@ -1,17 +1,6 @@
 Although there are pre-patched DSDTs available as downloads from the tonymacx86.com forums and in installer packages such as tegezee's HP ProBook Installer, there can be differences in individual DSDTs that can cause delays in booting and perhaps other problems.  It is best, therefore, to patch your own DSDT and install it into /Extra/dsdt.aml.
 
 
-# Extracting your native/clean DSDT using Linux /sys/firmware/acpi/tables/DSDT
-
-I didn't know this, but evidently the ACPI tables are directly available and mounted in the file system.  This is much simpler than using acpidump, especially if running from the Ubuntu Live USB.
-
-All you have to do is run the following command in Terminal:
-
-`sudo cat /sys/firmware/acpi/tables/DSDT >dsdt.aml`
-
-Then copy resulting dsdt.aml somewhere convenient to bring with you to your OS X install for patching.
-
-
 # Extracting your native/clean DSDT using Linux 'acpidump'
 
 In order to use the patches provided in this repository, you first have to acquire your native/clean DSDT.  The easiest way to do that is in Linux.  You can also use AIDA64 (trial version available) under Windows, but the method I'll be describing here will use Linux acpidump.
@@ -33,11 +22,23 @@ Now you have acpidump installed so, we can run it:
 Now copy the dsdt.aml file somewhere that you can access from your installation of Mac OS (a USB key perhaps).  The dsdt.aml file you have now is a raw DSDT from your BIOS that you can use to apply the patches in this repository to create your patched DSDT.
 
 
+# Extracting your native/clean DSDT using Linux /sys/firmware/acpi/tables/DSDT
+
+I didn't know this, but evidently the ACPI tables are directly available and mounted in the file system.  This is much simpler than using acpidump, especially if running from the Ubuntu Live USB.
+
+All you have to do is run the following command in Terminal:
+
+`sudo cat /sys/firmware/acpi/tables/DSDT >dsdt.aml`
+
+Then copy resulting dsdt.aml somewhere convenient to bring with you to your OS X install for patching.
+
+
 # Extracting your native/clean DSDT using Windows
 
 I haven't used this method personally, but have used this application for other things and it seems that it also has the capability to extract ACPI tables.  The program is "Read-Write Everything" and it is available at the following website: http://rweverything.phpnet.us/index.htm
 
 Once you have installed RW-Everything, run it and from the "Access" menu, choose "ACPI Tables".  From the "ACPI Table" window that opens, choose the "Save as Binary" button on toolbar (or Shift+F2).  Save that file to a place easy to transfer to your MAC OS installation.
+
 
 # Preparing an all-in-one patch
 
