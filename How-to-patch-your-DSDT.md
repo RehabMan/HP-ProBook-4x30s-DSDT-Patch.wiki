@@ -57,7 +57,9 @@ Command for all1080p.txt:
 
 For this step you will be running DSDT Auto Patcher under OS X.  So first, you have to download the auto patcher.  To download, visit this link: http://www.insanelymac.com/forum/index.php?showtopic=275658&st=0&p=1794303&#entry1794303
 
-After downloading the auto patcher, extract it and double click on the DSDTParser.jar file contained there.  You will need Java to successfully run this .jar.  When the "DSDT Auto-Patcher" window appears, fill in the path to your DSDT, and the patch file created in the step above.  When you are ready, hit Apply.  The Auto-Patcher will disassemble your binary DSDT, apply all the patches in the text file, then recompile it to a new AML file.  When it is done, it will ask where to store the result.
+After downloading the auto patcher, extract it.  This version of Auto Patcher uses an old version of the Intel 'iasl' compiler.  You will run into problems if you use that compiler.  To update it, visit this post (http://www.tonymacx86.com/hp-probook/70490-hp-probook-4x30s-4330-4430-4530-4730-patches-updated-9.html#post442794), download the .ZIP, extract the iasl binary within it, and replace the Auto Patcher iasl with this one.
+
+Then double click on the DSDTParser.jar file contained there.  You will need Java to successfully run this .jar.  When the "DSDT Auto-Patcher" window appears, fill in the path to your DSDT, and the patch file created in the step above.  When you are ready, hit Apply.  The Auto-Patcher will disassemble your binary DSDT, apply all the patches in the text file, then recompile it to a new AML file.  When it is done, it will ask where to store the result.
 
 After it is done, you can copy your new DSDT into /Extra/dsdt.aml.
 
