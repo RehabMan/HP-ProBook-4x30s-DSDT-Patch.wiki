@@ -50,7 +50,7 @@ Command for all.txt:
 `cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_HDMI.txt >all.txt`
 
 Command for all1080p.txt:
-`cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_1080p+HDMI.txt >all1080p.txt`
+`cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080p.txt`
 
 
 # Creating your patched DSDT
