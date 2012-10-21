@@ -42,6 +42,8 @@ Once you have installed RW-Everything, run it and from the "Access" menu, choose
 
 # Preparing an all-in-one patch
 
+First of all, you need to download the patches I provide in this github repository.  Go here: https://github.com/RehabMan/HP-ProBook-4x30s-DSDT-Patch, then download the ZIP (see the ZIP button there?), then extract the ZIP.
+
 The whole suite of patches is broken down by function, and you can apply each patch individually with either the Auto-Patcher or with the DSDT Editor.  But if you are certain the patches are going to work on your DSDT (ie. you have a Sandy Bridge series ProBook 4x30s laptop), then it is easiest and fastest to combine all the patches into one, and apply them all at once.
 
 I have provided a 'Makefile' to create both all-in-one patches, all.txt and all1080p.txt.  To create those files, just run 'make' at terminal and they will be created.  If you don't have make (maybe only part of Xcode tools), then you can run the command manually.
