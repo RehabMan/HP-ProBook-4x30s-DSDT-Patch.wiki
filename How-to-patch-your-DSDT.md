@@ -54,6 +54,8 @@ Command for all.txt:
 Command for all1080p.txt:
 `cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080p.txt`
 
+Note: The difference between these two files is the difference between having and not having the dual-link HDMI patch for your built-in laptop display.  So, if you have a laptop where you have replaced the stock screen with a 1080p screen (many have done this for the 15" 4530s), then you need the dual-link enabled version (03b_1080p+HDMI.txt).  If you have the standard screen, then you don't need the dual-link enabled version.  If you make the wrong choice here, you will be greeted by a black screen when you boot with the new DSDT you create, so it is imperative you make the right choice.  It is my understanding that the 1600x900 display on the 4730s is also of the dual-link variety, so you will want to be sure to use the 03b_1080p+HDMI.txt if you have that particular 17" laptop.
+
 
 # Creating your patched DSDT
 
