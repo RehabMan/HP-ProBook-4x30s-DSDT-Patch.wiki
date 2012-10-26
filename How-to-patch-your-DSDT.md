@@ -61,6 +61,8 @@ Note: The difference between these two files is the difference between having an
 
 For this step you will be running DSDT Auto Patcher under OS X.  So first, you have to download the auto patcher.  To download, visit this link: http://www.insanelymac.com/forum/index.php?showtopic=275658&st=0&p=1794303&#entry1794303
 
+Note: If you look closely at the thread linked to above, you will see my follow up post that describes a Platypus app bundle version of the same auto patcher.  Eventually I may host my version directly on this github site, but while I wait for permission, I encourage you to use the attachment provided in my post.  It is the same auto patcher, but with updated iasl and bundled as an Mac .app that makes it easier to launch.  If you do use that version, you can skip the paragraph below as it already contains an up-to-date iasl binary.
+
 After downloading the auto patcher, extract it.  This version of Auto Patcher uses an old version of the Intel 'iasl' compiler.  You will run into problems if you use that compiler.  To update it, visit this post (http://www.tonymacx86.com/hp-probook/70490-hp-probook-4x30s-4330-4430-4530-4730-patches-updated-9.html#post442794), download the .ZIP, extract the iasl binary within it, and replace the Auto Patcher iasl with this one.
 
 Then double click on the DSDTParser.jar file contained there.  You will need Java to successfully run this .jar.  When the "DSDT Auto-Patcher" window appears, fill in the path to your DSDT, and the patch file created in the step above.  When you are ready, hit Apply.  The Auto-Patcher will disassemble your binary DSDT, apply all the patches in the text file, then recompile it to a new AML file.  When it is done, it will ask where to store the result.
