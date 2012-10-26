@@ -1,9 +1,14 @@
 Although there are pre-patched DSDTs available as downloads from the tonymacx86.com forums and in installer packages such as tegezee's HP ProBook Installer, there can be differences in individual DSDTs that can cause delays in booting and perhaps other problems.  It is best, therefore, to patch your own DSDT and install it into /Extra/dsdt.aml.
 
 
+# Extracting your native DSDT
+
+I have included 3 different methods for extracting your native DSDT.  Just pick the method that seems easiest for you.  The easiest one will depend on whether you still have Windows installed, whether you already have a Linux USB stick prepared, and just how familiar you are with both systems.
+
+
 # Extracting your native/clean DSDT using Linux 'acpidump'
 
-In order to use the patches provided in this repository, you first have to acquire your native/clean DSDT.  The easiest way to do that is in Linux.  You can also use AIDA64 (trial version available) under Windows, but the method I'll be describing here will use Linux acpidump.
+In order to use the patches provided in this repository, you first have to acquire your native/clean DSDT.  One way to do that is with acpidump in Linux.
 
 First of all, you need the ability to run Linux.  For that I recommend creating a USB stick with Ubuntu.  Read and follow these complete instructions: http://www.ubuntu.com/download/help/create-a-usb-stick-on-windows. After you get your Ubuntu USB stick made, boot from it.  On the HP ProBook, you tap the F9 key during BIOS startup and you will get the opportunity to boot from devices other than the hard disk.  Select your USB stick with Ubuntu on it.  When the Ubuntu menu appears, choose the first one, where you are just running (not installing) Ubuntu.  If you decide to use Ubuntu on a regular basis, you can install it.  For that I suggest you see my guide at http://racerrehabman.wordpress.com/2012/07/06/guide-to-installing-windows-7-windows-8-mac-os-x-lion-and-ubuntu-multi-boot/ which has complete instructions for multi-booting Win7, Win8, Lion, and Ubuntu.
 
@@ -11,13 +16,16 @@ Now you should be running Ubuntu.  To get 'acpidump' you first need to enable th
 
 After adding 'universe' to the Ubuntu Software Center's software sources, you are ready to install acpidump and run it.  You will need internet access to get the acpidump software, so if you are using a wireless connection, now is a good time to connect to it. After that, open Terminal (Ctrl+Alt+T), and type the following commands:
 
-`sudo apt-get update`
-
-`sudo apt-get install acpidump`
+```bash
+sudo apt-get update
+sudo apt-get install acpidump
+```
 
 Now you have acpidump installed so, we can run it:
 
-`sudo acpidump -b -t DSDT -o dsdt.aml`
+```bash
+sudo acpidump -b -t DSDT -o dsdt.aml
+```
 
 Now copy the dsdt.aml file somewhere that you can access from your installation of Mac OS (a USB key perhaps).  The dsdt.aml file you have now is a raw DSDT from your BIOS that you can use to apply the patches in this repository to create your patched DSDT.
 
@@ -28,7 +36,9 @@ I didn't know this, but evidently the ACPI tables are directly available and mou
 
 All you have to do is run the following command in Terminal:
 
-`sudo cat /sys/firmware/acpi/tables/DSDT >dsdt.aml`
+```bash
+sudo cat /sys/firmware/acpi/tables/DSDT >dsdt.aml
+```
 
 Then copy resulting dsdt.aml somewhere convenient to bring with you to your OS X install for patching.
 
@@ -49,10 +59,14 @@ The whole suite of patches is broken down by function, and you can apply each pa
 I have provided a 'Makefile' to create both all-in-one patches, all.txt and all1080p.txt.  To create those files, just run 'make' at terminal and they will be created.  If you don't have make (maybe only part of Xcode tools), then you can run the command manually.
 
 Command for all.txt:
-`cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_HDMI.txt >all.txt`
+```bash
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_HDMI.txt >all.txt
+```
 
 Command for all1080p.txt:
-`cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080p.txt`
+```bash
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080p.txt
+```
 
 Note: The difference between these two files is the difference between having and not having the dual-link HDMI patch for your built-in laptop display.  So, if you have a laptop where you have replaced the stock screen with a 1080p screen (many have done this for the 15" 4530s), then you need the dual-link enabled version (03b_1080p+HDMI.txt).  If you have the standard screen, then you don't need the dual-link enabled version.  If you make the wrong choice here, you will be greeted by a black screen when you boot with the new DSDT you create, so it is imperative you make the right choice.  It is my understanding that the 1600x900 display on the 4730s is also of the dual-link variety, so you will want to be sure to use the 03b_1080p+HDMI.txt if you have that particular 17" laptop.
 
@@ -69,6 +83,8 @@ Then double click on the DSDTParser.jar file contained there.  You will need Jav
 
 After it is done, you can copy your new DSDT into /Extra/dsdt.aml.
 
-`cp path-of-patched-dsdt.aml /Extra/dsdt.aml`
+```bash
+cp path-of-patched-dsdt.aml /Extra/dsdt.aml
+```
 
 And that's all.  Enjoy your custom patched DSDT...
