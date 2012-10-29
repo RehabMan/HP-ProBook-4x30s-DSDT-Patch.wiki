@@ -47,7 +47,7 @@ Then copy resulting dsdt.aml somewhere convenient to bring with you to your OS X
 
 I haven't used this method personally, but have used this application for other things and it seems that it also has the capability to extract ACPI tables.  The program is "Read-Write Everything" and it is available at the following website: http://rweverything.phpnet.us/index.htm
 
-Once you have installed RW-Everything, run it and from the "Access" menu, choose "ACPI Tables".  From the "ACPI Table" window that opens, choose the "Save as Binary" button on toolbar (or Shift+F2).  Save that file to a place easy to transfer to your MAC OS installation.
+Once you have installed RW-Everything, run it and from the "Access" menu, choose "ACPI Tables".  From the "ACPI Table" window that opens, first select the DSDT tab to make sure the DSDT table is active, then choose the "Save as Binary" button on toolbar (or Shift+F2).  Save that file to a place easy to transfer to your MAC OS installation.
 
 
 # Preparing an all-in-one patch
