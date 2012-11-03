@@ -1,4 +1,4 @@
-Although there are pre-patched DSDTs available as downloads from the tonymacx86.com forums and in installer packages such as tegezee's HP ProBook Installer, there can be differences in individual DSDTs that can cause delays in booting and perhaps other problems.  It is best, therefore, to patch your own DSDT and install it into /Extra/dsdt.aml.
+Although there are pre-patched DSDTs available as downloads from the tonymacx86.com forums and in installer packages such as the HP ProBook Installer, there can be differences in individual DSDTs that can cause delays in booting and perhaps other problems.  Perhaps there are slight differences in BIOS settings, memory installed, etc, that is causing these differences.  It is best, therefore, to patch your own DSDT and install it into /Extra/dsdt.aml.
 
 
 # Extracting your native DSDT
@@ -54,37 +54,45 @@ Once you have installed RW-Everything, run it and from the "Access" menu, choose
 
 First of all, you need to download the patches I provide in this github repository.  Go here: https://github.com/RehabMan/HP-ProBook-4x30s-DSDT-Patch, then download the ZIP (see the ZIP button there?), then extract the ZIP.
 
-The whole suite of patches is broken down by function, and you can apply each patch individually with either the Auto-Patcher or with the DSDT Editor.  But if you are certain the patches are going to work on your DSDT (ie. you have a Sandy Bridge series ProBook 4x30s laptop), then it is easiest and fastest to combine all the patches into one, and apply them all at once.
+The whole suite of patches is broken down by function, and you can apply each patch individually with DSDT Editor.  But if you are certain the patches are going to work on your DSDT (ie. you have a Sandy Bridge series ProBook 4x30s laptop), then it is easiest and fastest to combine all the patches into one, and apply them all at once.
 
-I have provided a 'Makefile' to create both all-in-one patches, all.txt and all1080p.txt.  To create those files, just run 'make' at terminal and they will be created.  If you don't have make (maybe only part of Xcode tools), then you can run the command manually.
+I have provided a 'Makefile' to create both all-in-one patches, all.txt and all1080.txt.  To create those files, just run 'make' at terminal and they will be created.  If you wish to use the new fan control code in 04_FanExperimental.txt, use 'make allexp', which will create all_exp.txt and all1080_exp.txt.
+
+If you don't have make (maybe only part of Xcode tools), then you can run the command manually.
 
 Command for all.txt:
 ```bash
 cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_HDMI.txt >all.txt
 ```
 
-Command for all1080p.txt:
+Command for all1080.txt:
 ```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080p.txt
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080.txt
 ```
 
-Note: The difference between these two files is the difference between having and not having the dual-link HDMI patch for your built-in laptop display.  So, if you have a laptop where you have replaced the stock screen with a 1080p screen (many have done this for the 15" 4530s), then you need the dual-link enabled version (03b_1080p+HDMI.txt).  If you have the standard screen, then you don't need the dual-link enabled version.  If you make the wrong choice here, you will be greeted by a black screen when you boot with the new DSDT you create, so it is imperative you make the right choice.  It is my understanding that the 1600x900 display on the 4730s is also of the dual-link variety, so you will want to be sure to use the 03b_1080p+HDMI.txt if you have that particular 17" laptop.
+Command for all_exp.txt:
+```bash
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_HDMI.txt >all.txt
+```
+
+Command for all1080_exp.txt:
+```bash
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080.txt
+```
+
+
+Note: The difference between 03a_HDMI.txt and 03b_1080p+HDMI.txt is the difference between having or not having the dual-link HDMI patch for your built-in laptop display.  So, if you have a laptop where you have replaced the stock screen with a 1080p screen (many have done this for the 15" 4530s), then you need the dual-link enabled version (03b_1080p+HDMI.txt).  If you have the standard screen, then you don't need the dual-link enabled version.  If you make the wrong choice here, you will be greeted by a black (or garbage) screen when you boot with the new DSDT you create, so it is imperative you make the right choice.  It is my understanding that the 1600x900 display on the 4730s is also of the dual-link variety, so you will want to be sure to use the 03b_1080p+HDMI.txt if you have that particular 17" laptop.
 
 
 # Creating your patched DSDT
 
-For this step you will be running DSDT Auto Patcher under OS X.  So first, you have to download the auto patcher.  To download, visit this link: http://www.insanelymac.com/forum/index.php?showtopic=275658&st=0&p=1794303&#entry1794303
+For this step you will be running "DSDT Editor" under OS X.  So first, you have to download the auto patcher.  To download, visit this link: http://www.insanelymac.com/forum/topic/223205-dsdt-editor-and-patcher/
 
-Note: If you look closely at the thread linked to above, you will see my follow up post that describes a Platypus app bundle version of the same auto patcher.  Eventually I may host my version directly on this github site, but while I wait for permission, I encourage you to use the attachment provided in my post.  It is the same auto patcher, but with updated iasl and bundled as an Mac .app that makes it easier to launch.  If you do use that version, you can skip the paragraph below as it already contains an up-to-date iasl binary.
+After downloading the DSDT Editor, extract it, then run the "DSDT Editor" application.  You can copy it to your Applications folder if you wish as well.  Once in DSDT Editor, choose File, Open.  Open your un-patched, native DSDT extracted earlier.  It will take a while to load and parse.  Once it is done, choose Patch, Open, then select the all.txt, all1080.txt, all_exp.txt, or all1080_exp.txt that you created earlier.  In the Patch window that opens, click Apply, then wait for it to complete.  After it is done, click Close.  Do not move onto the next step right away.  Instead wait for DSDT Editor to parse the results of the patch.  It will do this a few seconds after you close the patch window.  You will notice the progress indicator in the lower left light up and start animating.  When the progress indication animation stops, you are ready to compile and save your patched DSDT.  Choose IASL, Compile.  In the window that results, you will see several Warnings and Remarks... this is normal.  There should be no errors.  Now choose IASL, Save AML as, and select a destination.  After you have your new DSDT.AML saved, you may then copy it to /Extra/dsdt.aml.  You can so so with Finder or at the command line in Terminal:
 
-After downloading the auto patcher, extract it.  This version of Auto Patcher uses an old version of the Intel 'iasl' compiler.  You will run into problems if you use that compiler.  To update it, visit this post (http://www.tonymacx86.com/hp-probook/70490-hp-probook-4x30s-4330-4430-4530-4730-patches-updated-9.html#post442794), download the .ZIP, extract the iasl binary within it, and replace the Auto Patcher iasl with this one.
-
-Then double click on the DSDTParser.jar file contained there.  You will need Java to successfully run this .jar.  When the "DSDT Auto-Patcher" window appears, fill in the path to your DSDT, and the patch file created in the step above.  When you are ready, hit Apply.  The Auto-Patcher will disassemble your binary DSDT, apply all the patches in the text file, then recompile it to a new AML file.  When it is done, it will ask where to store the result.
-
-After it is done, you can copy your new DSDT into /Extra/dsdt.aml.
 
 ```bash
-cp path-of-patched-dsdt.aml /Extra/dsdt.aml
+sudo cp path-of-patched-dsdt.aml /Extra/dsdt.aml
 ```
 
 And that's all.  Enjoy your custom patched DSDT...
