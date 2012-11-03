@@ -86,7 +86,9 @@ Note: The difference between 03a_HDMI.txt and 03b_1080p+HDMI.txt is the differen
 
 # Creating your patched DSDT
 
-For this step you will be running "DSDT Editor" under OS X.  So first, you have to download the auto patcher.  To download, visit this link: http://www.insanelymac.com/forum/topic/223205-dsdt-editor-and-patcher/
+For this step you will be running "DSDT Editor" under OS X.  So first, you have to download the DSDT Editor.  To download, visit this link: http://www.insanelymac.com/forum/topic/223205-dsdt-editor-and-patcher/
+
+Note: DSDT Editor is written in Java, so you will need to install Java in order to run it.  OS X should prompt you to install Java and automatically download and install it through Software Update.
 
 After downloading the DSDT Editor, extract it, then run the "DSDT Editor" application.  You can copy it to your Applications folder if you wish as well.  Once in DSDT Editor, choose File, Open.  Open your un-patched, native DSDT extracted earlier.  It will take a while to load and parse.  Once it is done, choose Patch, Open, then select the all.txt, all1080.txt, all_exp.txt, or all1080_exp.txt that you created earlier.  In the Patch window that opens, click Apply, then wait for it to complete.  After it is done, click Close.  Do not move onto the next step right away.  Instead wait for DSDT Editor to parse the results of the patch.  It will do this a few seconds after you close the patch window.  You will notice the progress indicator in the lower left light up and start animating.  When the progress indication animation stops, you are ready to compile and save your patched DSDT.  Choose IASL, Compile.  In the window that results, you will see several Warnings and Remarks... this is normal.  There should be no errors.  Now choose IASL, Save AML as, and select a destination.  After you have your new DSDT.AML saved, you may then copy it to /Extra/dsdt.aml.  You can so so with Finder or at the command line in Terminal:
 
