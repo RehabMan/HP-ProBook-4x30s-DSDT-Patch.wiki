@@ -79,7 +79,7 @@ cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06
 
 Command for all1080_exp.txt:
 ```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_Battery.txt  03b_1080p+HDMI.txt >all1080_exp.txt
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_Battery.txt 03b_1080p+HDMI.txt >all1080_exp.txt
 ```
 
 
