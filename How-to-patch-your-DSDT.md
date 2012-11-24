@@ -56,28 +56,30 @@ First of all, you need to download the patches I provide in this github reposito
 
 The whole suite of patches is broken down by function, and you can apply each patch individually with DSDT Editor.  But if you are certain the patches are going to work on your DSDT (ie. you have a Sandy Bridge series ProBook 4x30s laptop), then it is easiest and fastest to combine all the patches into one, and apply them all at once.
 
+Note: As of now, I have added these files as part of the repository.  So, only if you are making modifications to the component files must you run the commands to 'make' these files.
+
 I have provided a 'Makefile' to create both all-in-one patches, all.txt and all1080.txt.  To create those files, just run 'make' at terminal and they will be created.  If you wish to use the new fan control code in 04_FanExperimental.txt, use 'make allexp', which will create all_exp.txt and all1080_exp.txt.
 
 If you don't have make (maybe only part of Xcode tools), then you can run the command manually.
 
 Command for all.txt:
 ```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_HDMI.txt >all.txt
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_Battery.txt 03a_HDMI.txt >all.txt
 ```
 
 Command for all1080.txt:
 ```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080.txt
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_Battery.txt 03b_1080p+HDMI.txt >all1080.txt
 ```
 
 Command for all_exp.txt:
 ```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03a_HDMI.txt >all_exp.txt
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_Battery.txt 03a_HDMI.txt >all_exp.txt
 ```
 
 Command for all1080_exp.txt:
 ```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_BatteryPart0.txt 07_BatteryPart1.txt 03b_1080p+HDMI.txt >all1080_exp.txt
+cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_Battery.txt  03b_1080p+HDMI.txt >all1080_exp.txt
 ```
 
 
