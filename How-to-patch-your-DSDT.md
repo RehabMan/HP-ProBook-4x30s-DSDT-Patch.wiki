@@ -54,6 +54,8 @@ Once you have installed RW-Everything, run it and from the "Access" menu, choose
 
 First of all, you need to download the patches I provide in this github repository.  Go here: https://github.com/RehabMan/HP-ProBook-4x30s-DSDT-Patch, then download the ZIP (see the ZIP button there?), then extract the ZIP.
 
+Note: The current patches are broken for DSDT Editor (work find in MaciASL).  To work around, use the patches here instead: https://github.com/RehabMan/HP-ProBook-4x30s-DSDT-Patch/tree/e7caf2a437852f7e7f35df7431941f40756817c7.  I will fix this on the next big update.
+
 The whole suite of patches is broken down by function, and you can apply each patch individually with DSDT Editor.  But if you are certain the patches are going to work on your DSDT (ie. you have a Sandy Bridge series ProBook 4x30s laptop), then it is easiest and fastest to combine all the patches into one, and apply them all at once.
 
 Note: As of now, I have added these files as part of the repository.  So, only if you are making modifications to the component files must you run the commands to 'make' these files.
