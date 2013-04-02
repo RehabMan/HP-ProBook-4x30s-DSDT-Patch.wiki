@@ -1,14 +1,12 @@
 Although there are pre-patched DSDTs available as downloads from the tonymacx86.com forums and in installer packages such as the HP ProBook Installer, there can be differences in individual DSDTs that can cause delays in booting and perhaps other problems.  Perhaps there are slight differences in BIOS settings, memory installed, etc, that is causing these differences.  It is best, therefore, to patch your own DSDT and install it into /Extra/dsdt.aml.
 
-# *** PLEASE NOTE ***
-
-The patches and this wiki are undergoing a significant update to support the 4x40s series ProBook laptops.  Please be patient while I rewrite and checkin the changes...
-
-
 # Extracting your native DSDT
 
-I have included 3 different methods for extracting your native DSDT.  Just pick the method that seems easiest for you.  The easiest one will depend on whether you still have Windows installed, whether you already have a Linux USB stick prepared, and just how familiar you are with both systems.
+I have included four different methods for extracting your native DSDT.  Just pick the method that seems easiest for you.  The easiest one will depend on whether you still have Windows installed, whether you already have a Linux USB stick prepared, and just how familiar you are with both systems.
 
+# Extracting your native/clean DSDT using MaciASL or DSDT Editor under OS X
+
+Boot your OS X installation with DSDT=No or without a DSDT installed to /Extra/dsdt.aml.  To boot with DSDT=No, just type it at the Chimera/Chameleon boot screen and press enter.  This will boot your system with the OEM provided DSDT such that MaciASL or DSDT Editor can be used to extract the raw DSDT.
 
 # Extracting your native/clean DSDT using Linux 'acpidump'
 
@@ -53,46 +51,41 @@ I haven't used this method personally, but have used this application for other 
 
 Once you have installed RW-Everything, run it and from the "Access" menu, choose "ACPI Tables".  From the "ACPI Table" window that opens, first select the DSDT tab to make sure the DSDT table is active, then choose the "Save as Binary" button on toolbar (or Shift+F2).  Save that file to a place easy to transfer to your MAC OS installation.
 
+# Creating your patched DSDT using MaciASL
 
-# Preparing an all-in-one patch
+MaciASL is a very nice native OS X program.  Much faster than using DSDT Editor and more polished.  MaciASL is the recommended way to patch your DSDT.  MaciASL is available only on Lion and Mountain Lion.
 
-First of all, you need to download the patches I provide in this github repository.  Go here: https://github.com/RehabMan/HP-ProBook-4x30s-DSDT-Patch, then download the ZIP (see the ZIP button there?), then extract the ZIP.
+* First, you need MaciASL, so download it: http://www.tonymacx86.com/dsdt/83565-native-dsdt-aml-ide-compiler-maciasl-open-beta.html#post517290
+* Now Run MaciASL.  
+* First time through, check preferences, iASL tab: Compiler options set to ACPI 5.0
+* While in preferences, add the repo under Sources tab: Click the [+] button to add a patch repo.
+* Type whatever name you like in the first column... "ProBook" is fitting.
+* Type (or copy/paste) the URL for the patch repo:
+```
+http://raw.github.com/RehabMan/HP-ProBook-4x30s-DSDT-Patch/master
+```
+* Now you can close Preferences
+* Use File Open to open your unpatched/raw DSDT you extracted earlier
+* Choose Patch from the toolbar
+* On the left you should see "ProBook" patch repo added in Preferences earlier
+* The patches are divided into groups.  Select one from the first group "ProBook 4x30s" "ProBook 4x40s Ivy Bridge" or "ProBook 4x40s Sandy Bridge" depending on your specific laptop.
+* The patch text will load in the upper part of the patch window, and after a few seconds the preview window in the lower section will fill in with before/after data
+* For my machine (4530s w/ F.40 BIOS) it shows 110 Patches, 146 changes, 0 Rejects
+* Click on the Apply button to apply the patches. The patch window will clear.
+* Now select from the next group, either "IGPU/LVDS Single-Link" if you have the standard 1366x768 laptop display, or "IGPU/LVDS Dual-Link" if you have the high resolution 1600x900 or 1920x1080 upgraded screen.
+* Again the patch text will load in the upper part of the patch window.  Clock on the Apply button to apply the patches.  The patch window will clear.
+* Now select from the next group, your desired fan behavior.  The patch window will fill, then hit Apply to apply the patch.
+* Finally, if you have Atheros 9285 WiFi, select the "Atheros 9285 WiFi Airport Patch" and hit Apply to apply the patch.
+* You can now Close the patch window by clicking on the Close button.
+* Choose Save As... and pick a location to save your patched DSDT.  Be sure to save it as File Format "ACPI Machine Language Binary"  Save it to the desktop if you're not sure where to save it.
+* Now copy the resulting DSDT.aml to your /Extra/dsdt.aml.  
+* You can use Terminal:
 
-Note: The current patches are broken for DSDT Editor (work find in MaciASL).  To work around, use the patches here instead: https://github.com/RehabMan/HP-ProBook-4x30s-DSDT-Patch/tree/e7caf2a437852f7e7f35df7431941f40756817c7.  I will fix this on the next big update.
-
-The whole suite of patches is broken down by function, and you can apply each patch individually with DSDT Editor.  But if you are certain the patches are going to work on your DSDT (ie. you have a Sandy Bridge series ProBook 4x30s laptop), then it is easiest and fastest to combine all the patches into one, and apply them all at once.
-
-Note: As of now, I have added these files as part of the repository.  So, only if you are making modifications to the component files must you run the commands to 'make' these files.
-
-I have provided a 'Makefile' to create both all-in-one patches, all.txt and all1080.txt.  To create those files, just run 'make' at terminal and they will be created.  If you wish to use the new fan control code in 04_FanExperimental.txt, use 'make allexp', which will create all_exp.txt and all1080_exp.txt.
-
-If you don't have make (maybe only part of Xcode tools), then you can run the command manually.
-
-Command for all.txt:
 ```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_Battery.txt 03a_HDMI.txt >all.txt
+cp ~/Desktop/DSDT.AML /Extra/DSDT.AML
 ```
 
-Command for all1080.txt:
-```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanPatch.txt 05_OSCheck.txt 06_Battery.txt 03b_1080p+HDMI.txt >all1080.txt
-```
-
-Command for all_exp.txt:
-```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_Battery.txt 03a_HDMI.txt >all_exp.txt
-```
-
-Command for all1080_exp.txt:
-```bash
-cat 01_Compilation.txt 02_DSDTPatch.txt 04_FanExperimental.txt 05_OSCheck.txt 06_Battery.txt 03b_1080p+HDMI.txt >all1080_exp.txt
-```
-
-
-Note: The difference between 03a_HDMI.txt and 03b_1080p+HDMI.txt is the difference between having or not having the dual-link HDMI patch for your built-in laptop display.  So, if you have a laptop where you have replaced the stock screen with a 1080p screen (many have done this for the 15" 4530s), then you need the dual-link enabled version (03b_1080p+HDMI.txt).  If you have the standard screen, then you don't need the dual-link enabled version.  If you make the wrong choice here, you will be greeted by a black (or garbage) screen when you boot with the new DSDT you create, so it is imperative you make the right choice.  It is my understanding that the 1600x900 display on the 4730s is also of the dual-link variety, so you will want to be sure to use the 03b_1080p+HDMI.txt if you have that particular 17" laptop.
-
-
-# Creating your patched DSDT
+# Creating your patched DSDT using DSDT Editor
 
 For this step you will be running "DSDT Editor" under OS X.  So first, you have to download the DSDT Editor.  To download, visit this link: http://www.insanelymac.com/forum/topic/223205-dsdt-editor-and-patcher/
 
