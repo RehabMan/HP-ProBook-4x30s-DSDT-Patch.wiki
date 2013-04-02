@@ -1,6 +1,8 @@
-# Please Note: The patches and this wiki are undergoing a significant update to support the 4x40s series ProBook laptops.  Please be patient while I rewrite and checkin the changes...
-
 Although there are pre-patched DSDTs available as downloads from the tonymacx86.com forums and in installer packages such as the HP ProBook Installer, there can be differences in individual DSDTs that can cause delays in booting and perhaps other problems.  Perhaps there are slight differences in BIOS settings, memory installed, etc, that is causing these differences.  It is best, therefore, to patch your own DSDT and install it into /Extra/dsdt.aml.
+
+# *** PLEASE NOTE ***
+
+The patches and this wiki are undergoing a significant update to support the 4x40s series ProBook laptops.  Please be patient while I rewrite and checkin the changes...
 
 
 # Extracting your native DSDT
